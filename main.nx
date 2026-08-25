@@ -9,9 +9,9 @@
 //
 //   func main() {
 //       var t = newTest("моя перевірка")
-//       assertEqual(t, 2 + 2, 4, "додавання")
-//       assertTrue(t, len([1,2,3]) == 3, "довжина масиву")
-//       testSummary(t)
+//       t.assertEqual(2 + 2, 4, "додавання")
+//       t.assertTrue(len([1,2,3]) == 3, "довжина масиву")
+//       t.summary()
 //   }
 
 struct TestState {
