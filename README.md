@@ -1,38 +1,41 @@
 # nyxilum-assert
 
-Маленька бібліотека тверджень (assertions) для тестів на
+*[Українською](README.uk.md)*
+
+A small assertion library for tests written in
 [NyxilumLang](https://github.com/Faneraiy14/NyxilumLang).
 
-## Навіщо
+## Why
 
-Тести самої мови (`tests/*.nx` в репозиторії NyxilumLang) досі пишуться
-вручну — в кожному файлі свій `if x == y { print("ок") } else { print("ПРОВАЛ") }`.
-`nyxilum-assert` виносить цей патерн у функції, які самі рахують
-пройдені/провалені перевірки і друкують зрозумілий підсумок.
+The language's own tests (`tests/*.nx` in the NyxilumLang repo) are still
+written by hand — every file rolls its own
+`if x == y { print("ok") } else { print("FAIL") }`. `nyxilum-assert` pulls
+that pattern out into functions that keep their own pass/fail counts and
+print a readable summary.
 
-## Встановлення
+## Install
 
 ```bash
 nx install Faneraiy14/nyxilum-assert
 ```
 
-Тягне репозиторій у `nx_modules/nyxilum-assert/` (потрібен `nx` —
+Pulls the repo into `nx_modules/nyxilum-assert/` (requires `nx` —
 [NyxilumNode](https://github.com/Faneraiy14/NyxilumNode)).
 
-## Використання
+## Usage
 
 ```nx
 import "nyxilum-assert"
 
 func main() {
-    var t = newTest("моя перевірка")
+    var t = newTest("my check")
 
-    t.assertEqual(2 + 2, 4, "додавання")
-    t.assertNotEqual(5, 6, "різні значення")
-    t.assertTrue(len([1, 2, 3]) == 3, "довжина масиву")
-    t.assertFalse(1 > 3, "хибна умова")
-    t.assertNull(mapGet(newMap(), "нема"), "відсутній ключ мапи")
-    t.assertArrayEqual([1, 2, 3], [1, 2, 3], "однакові масиви")
+    t.assertEqual(2 + 2, 4, "addition")
+    t.assertNotEqual(5, 6, "different values")
+    t.assertTrue(len([1, 2, 3]) == 3, "array length")
+    t.assertFalse(1 > 3, "false condition")
+    t.assertNull(mapGet(newMap(), "missing"), "missing map key")
+    t.assertArrayEqual([1, 2, 3], [1, 2, 3], "equal arrays")
 
     t.summary()
 }
@@ -40,47 +43,46 @@ func main() {
 main()
 ```
 
-Вивід:
+Output:
 
 ```
-=== моя перевірка ===
-  ✓ додавання
-  ✓ різні значення
-  ✓ довжина масиву
-  ✓ хибна умова
-  ✓ відсутній ключ мапи
-  ✓ однакові масиви
+=== my check ===
+  ✓ addition
+  ✓ different values
+  ✓ array length
+  ✓ false condition
+  ✓ missing map key
+  ✓ equal arrays
 
-моя перевірка: 6/6 пройдено
-Усі перевірки пройдено.
+my check: 6/6 passed
+All checks passed.
 ```
 
-Провалена перевірка показує очікуване й реальне значення, а не просто
-"false":
+A failed check shows the expected and actual value, not just "false":
 
 ```
-  ✗ додавання (очікувалось 5, отримано 4)
+  ✗ addition (expected 5, got 4)
 ```
 
-## Функції
+## Functions
 
-| Функція | Що перевіряє |
+| Function | What it checks |
 |---|---|
-| `newTest(name)` | створює стан лічильника, друкує заголовок |
+| `newTest(name)` | creates counter state, prints the header |
 | `t.assertEqual(actual, expected, label)` | `actual == expected` |
 | `t.assertNotEqual(actual, unexpected, label)` | `actual != unexpected` |
-| `t.assertTrue(condition, label)` | `condition` — істина |
-| `t.assertFalse(condition, label)` | `condition` — хиба |
-| `t.assertNull(value, label)` | `value` — `null` |
-| `t.assertArrayEqual(actual, expected, label)` | масиви однакової довжини й елементів (не порівняння посилань) |
-| `t.assertMapEqual(actual, expected, label)` | мапи з однаковими ключами й значеннями (не порівняння посилань) |
-| `t.assertThrows(fn, label)` | виклик `fn()` кидає помилку (`fn` — функція без аргументів) |
-| `t.summary()` | друкує підсумок `X/Y пройдено` |
+| `t.assertTrue(condition, label)` | `condition` is true |
+| `t.assertFalse(condition, label)` | `condition` is false |
+| `t.assertNull(value, label)` | `value` is `null` |
+| `t.assertArrayEqual(actual, expected, label)` | arrays with the same length and elements (not a reference comparison) |
+| `t.assertMapEqual(actual, expected, label)` | maps with the same keys and values (not a reference comparison) |
+| `t.assertThrows(fn, label)` | calling `fn()` throws an error (`fn` takes no arguments) |
+| `t.summary()` | prints the `X/Y passed` summary |
 
-## Код виходу для CI
+## Exit code for CI
 
-`summary()` лише друкує результат і нічого не робить із кодом виходу
-процесу — для CI прокинь його сам через вбудований `exit(code)`:
+`summary()` only prints the result and doesn't touch the process exit
+code — for CI, set it yourself with the built-in `exit(code)`:
 
 ```nx
 t.summary()
@@ -89,12 +91,12 @@ if t.failed > 0 {
 }
 ```
 
-## Тести
+## Tests
 
 ```bash
 nx tests/self_test.nx
 ```
 
-## Ліцензія
+## License
 
-MIT — див. [LICENSE](LICENSE). Автор — Faneraiy14.
+MIT — see [LICENSE](LICENSE). Author: Faneraiy14.
