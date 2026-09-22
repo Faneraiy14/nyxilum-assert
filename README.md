@@ -54,14 +54,19 @@ Output:
   ✓ missing map key
   ✓ equal arrays
 
-my check: 6/6 passed
-All checks passed.
+my check: 6/6 пройдено
+Усі перевірки пройдено.
 ```
+
+Only the labels you pass in (like `"addition"`) are yours to choose — the
+library's own status text (`✓`/`✗`, the summary line, `expected`/`got`)
+is hardcoded in Ukrainian and prints that way no matter what language
+your own code is in.
 
 A failed check shows the expected and actual value, not just "false":
 
 ```
-  ✗ addition (expected 5, got 4)
+  ✗ addition (очікувалось 5, отримано 4)
 ```
 
 ## Functions
