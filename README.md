@@ -5,6 +5,8 @@
 A small assertion library for tests written in
 [NyxilumLang](https://github.com/Faneraiy14/NyxilumLang).
 
+Part of [Nyxilum](https://github.com/Faneraiy14/portfolio/blob/main/NYXILUM.md), my personal software brand.
+
 ## Why
 
 The language's own tests (`tests/*.nx` in the NyxilumLang repo) are still
