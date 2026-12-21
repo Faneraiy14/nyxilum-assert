@@ -5,6 +5,8 @@
 Маленька бібліотека тверджень (assertions) для тестів на
 [NyxilumLang](https://github.com/Faneraiy14/NyxilumLang).
 
+Частина [Nyxilum](https://github.com/Faneraiy14/portfolio/blob/main/NYXILUM.uk.md) — мого особистого бренду програм.
+
 ## Навіщо
 
 Тести самої мови (`tests/*.nx` в репозиторії NyxilumLang) досі пишуться
